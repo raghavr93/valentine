@@ -539,11 +539,6 @@ document.querySelectorAll(".redeem").forEach((btn,index)=>{
        return;
      }
 
-     
-     // Send email notification
-     const itemName=item.querySelector('h3').textContent;
-     sendEmail(itemName,cost);
-
      // Special effects
      if(cost==7000) showEffect("💋💋💋💋💋");
      if(cost==5000) showEffect("🤗🤗🤗🤗🤗");
@@ -588,14 +583,6 @@ function confetti(){
    document.body.appendChild(conf);
    setTimeout(()=>conf.remove(),3000);
  }
-}
-
-// Send Email
-function sendEmail(item,cost){
- const email="raghav.rastogi.utd@gmail.com";
- const subject="💖 Cutu Redeemed Something!";
- const body=`Cutu just redeemed: ${item} (${cost} Love Points) 💕`;
- window.location.href=`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 // Make Gopu Dance
