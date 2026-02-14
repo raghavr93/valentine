@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentines Day Cutu 💕</title>
+
+<style>
+body {
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  background:linear-gradient(135deg,#ffdee9,#b5fffc);
+  text-align:center;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* Floating Hearts */
+.heart {
+  position:fixed;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+  opacity:0.7;
+  pointer-events:none;
+}
+@keyframes floatUp {
+  0%{transform:translateY(100vh) scale(0.5);opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-10vh) scale(1.2);opacity:0;}
+}
+
+/* Hero */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+h1{color:#ff4d88;font-size:clamp(28px,5vw,40px);margin:0 20px;}
+
+h2{color:#ff4d88;font-size:clamp(24px,4vw,32px);margin:30px 20px 20px;}
+
+button{
+  padding:12px 30px;
+  background:#ff4d88;
+  color:white;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  margin-top:15px;
+  transition:all 0.3s ease;
+  font-size:16px;
+  font-weight:500;
+}
+button:hover{transform:scale(1.05);box-shadow:0 5px 15px rgba(255,77,136,0.3);}
+button:active{transform:scale(0.98);}
+
+.hidden{display:none!important;}
+
+/* Gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,200px));
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+  max-width:1200px;
+  margin:0 auto;
+}
+.photo{
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  border-radius:15px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.15);
+  transition:all 0.3s ease;
+}
+.photo::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  background:linear-gradient(to bottom,transparent 60%,rgba(255,77,136,0.8));
+  z-index:1;
+  opacity:0;
+  transition:opacity 0.3s ease;
+}
+.photo:hover::before{
+  opacity:1;
+}
+.photo img{
+  width:100%;
+  height:100%;
+  min-height:200px;
+  object-fit:cover;
+  transition:all 0.3s ease;
+  background:#ff80ab;
+}
+.photo:hover img{
+  transform:scale(1.1);
+}
+
+/* Nicknames - Flip Cards */
+.card-container{
+  display:inline-block;
+  margin:15px;
+  perspective:1000px;
+}
+.flip-card{
+  width:clamp(140px,28vw,180px);
+  height:clamp(200px,40vw,260px);
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform 0.6s ease, box-shadow 0.3s ease;
+  cursor:pointer;
+}
+.flip-card.flipped{
+  transform:rotateY(180deg) scale(1.15);
+  z-index:10;
+}
+.card-face{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 25px rgba(0,0,0,0.15);
+  border:2px solid rgba(255,255,255,0.3);
+}
+.card-front{
+  background:linear-gradient(135deg,#ff6b9d,#ff80ab);
+  font-size:clamp(18px,3.5vw,24px);
+  font-weight:700;
+  color:white;
+  padding:20px;
+  text-shadow:2px 2px 4px rgba(0,0,0,0.2);
+}
+.card-front::before{
+  content:'♥';
+  position:absolute;
+  top:10px;
+  left:10px;
+  font-size:24px;
+  opacity:0.3;
+}
+.card-front::after{
+  content:'♥';
+  position:absolute;
+  bottom:10px;
+  right:10px;
+  font-size:24px;
+  opacity:0.3;
+}
+.card-back{
+  background:white;
+  transform:rotateY(180deg);
+  padding:10px;
+}
+.card-back img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* Store */
+.points-display{
+  font-size:clamp(18px,3vw,22px);
+  margin:20px;
+  color:#ff4d88;
+  font-weight:600;
+}
+
+.store{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  padding:20px;
+  max-width:100%;
+  margin:0 auto;
+  overflow-x:auto;
+  flex-wrap:nowrap;
+}
+.store::-webkit-scrollbar{
+  height:8px;
+}
+.store::-webkit-scrollbar-track{
+  background:rgba(255,255,255,0.3);
+  border-radius:10px;
+}
+.store::-webkit-scrollbar-thumb{
+  background:#ff80ab;
+  border-radius:10px;
+}
+
+.item{
+  background:white;
+  padding:25px 20px;
+  border-radius:15px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+  transition:all 0.3s ease;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-width:180px;
+  flex-shrink:0;
+}
+.item:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(255,77,136,0.2);}
+.item h3{color:#ff4d88;font-size:22px;margin:0 0 15px;}
+
+/* Modal */
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(255,192,203,0.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+.modal-content{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  max-width:90%;
+  width:320px;
+}
+#close{cursor:pointer;font-size:20px;}
+
+/* Dance Animation */
+@keyframes dance {
+  0%, 100% {transform:rotate(0deg) translateY(0);}
+  25% {transform:rotate(-15deg) translateY(-20px);}
+  50% {transform:rotate(15deg) translateY(-10px);}
+  75% {transform:rotate(-10deg) translateY(-15px);}
+}
+.dancing{animation:dance 0.5s infinite;}
+
+/* Dance Button Bottom Right */
+#danceControl{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:999;
+}
+#danceControl button{
+  font-size:16px;
+  padding:12px 24px;
+  box-shadow:0 4px 15px rgba(255,77,136,0.4);
+}
+
+/* Dancing Images Top Corners */
+.dancer-img{
+  position:fixed;
+  width:clamp(140px,20vw,180px);
+  height:clamp(140px,20vw,180px);
+  object-fit:contain;
+  z-index:998;
+}
+#dancerLeft{top:15px;left:15px;}
+#dancerRight{top:15px;right:15px;}
+
+/* Proposal Page */
+#proposalPage{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg,#ffdee9,#b5fffc);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+#proposalPage h1{
+  font-size:clamp(32px,6vw,50px);
+  color:#ff4d88;
+  margin:20px;
+  text-shadow:2px 2px 4px rgba(255,255,255,0.8);
+}
+#proposalButtons{
+  display:flex;
+  gap:20px;
+  position:relative;
+  flex-wrap:wrap;
+  justify-content:center;
+  padding:0 20px;
+}
+#yesBtn{
+  padding:15px 40px;
+  font-size:clamp(18px,3vw,24px);
+  background:#ff4d88;
+  box-shadow:0 8px 20px rgba(255,77,136,0.4);
+  position:relative;
+}
+#yesBtn:hover{
+  background:#ff80ab;
+  transform:scale(1.1);
+}
+#noBtn{
+  padding:15px 40px;
+  font-size:clamp(18px,3vw,24px);
+  background:#ff80ab;
+  box-shadow:0 8px 20px rgba(255,128,171,0.4);
+  position:relative;
+}
+#countdown{
+  font-size:clamp(60px,15vw,100px);
+  color:#ff4d88;
+  font-weight:bold;
+  text-shadow:3px 3px 6px rgba(255,255,255,0.8);
+}
+#proposalEmoji{
+  font-size:clamp(60px,12vw,80px);
+  margin-bottom:20px;
+  animation:pulse 1s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+}
+
+/* Responsive */
+@media (max-width:768px){
+  #danceControl{bottom:10px;right:10px;}
+  .gallery{padding:15px;gap:15px;}
+  .store{padding:15px;gap:10px;justify-content:flex-start;}
+  .item{padding:15px;min-width:160px;}
+  .modal-content{padding:20px;}
+}
+
+@media (max-width:480px){
+  .hero{padding:20px;}
+  .card-container{margin:8px;}
+  #proposalButtons{gap:15px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1 id="typeText"></h1>
+  <button id="enterBtn">See what's in store for you 🎁</button>
+</div>
+
+<div id="mainContent" class="hidden">
+
+<h2>📝 Our Memory Board 📝</h2>
+<div class="gallery">
+  <div class="photo" data-message="This is one of my favorite memories with you 💖">
+    <img src="images/memory1.jpeg" alt="Memory 1">
+  </div>
+  <div class="photo" data-message="You looked so cute here I still smile thinking about it 😘">
+    <img src="images/memory2.jpeg" alt="Memory 2">
+  </div>
+  <div class="photo" data-message="Every moment with you feels magical ✨">
+    <img src="images/memory3.jpeg" alt="Memory 3">
+  </div>
+</div>
+
+<h2>💕 Our Nicknames 💕</h2>
+<div>
+  <div class="card-container">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="card-face card-front">Cutu</div>
+      <div class="card-face card-back">
+        <img src="images/cutu.jpeg" alt="Cutu">
+      </div>
+    </div>
+  </div>
+  <div class="card-container">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="card-face card-front">Gulab Jamun</div>
+      <div class="card-face card-back">
+        <img src="images/gulab.jpeg" alt="Gulab Jamun">
+      </div>
+    </div>
+  </div>
+  <div class="card-container">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="card-face card-front">Gopu</div>
+      <div class="card-face card-back">
+        <img src="images/gopu.jpeg" alt="Gopu">
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2>💖 Cutu's Love Shop 💖</h2>
+<div class="points-display">
+  You Have: <span id="points">50000</span> Love Points 💕
+</div>
+
+<div class="store">
+
+<div class="item" data-cost="5000">
+<h3>🤗 Big Hug</h3>
+<button class="redeem">Redeem (5000 LP)</button>
+</div>
+
+<div class="item" data-cost="7000">
+<h3>💋 Soft Kiss</h3>
+<button class="redeem">Redeem (7000 LP)</button>
+</div>
+
+<div class="item" data-cost="8000">
+<h3>🐻 Cuddle Session</h3>
+<button class="redeem">Redeem (8000 LP)</button>
+</div>
+
+<div class="item" data-cost="10000">
+<h3>🎵 BTS Dance</h3>
+<button class="redeem">Redeem (10000 LP)</button>
+</div>
+
+<div class="item" data-cost="20000">
+<h3>🌙 Surprise Date</h3>
+<button class="redeem">Redeem (20000 LP)</button>
+</div>
+
+<div class="item hidden" id="secretItem" data-cost="30000">
+<h3>💍 Forever Promise</h3>
+<button class="redeem">Redeem (30000 LP)</button>
+</div>
+
+</div>
+
+</div>
+
+<div id="modal" class="modal hidden">
+<div class="modal-content">
+<span id="close">❌</span>
+<p id="modalMessage"></p>
+</div>
+</div>
+
+<!-- Dance Control Bottom Right -->
+<div id="danceControl">
+  <button id="danceBtn">Make Gopu Dance! 🕺</button>
+</div>
+
+<!-- Dancing Images Top Corners -->
+<img id="dancerLeft" class="dancer-img hidden" src="images/dance Background Removed.png" alt="Gopu">
+<img id="dancerRight" class="dancer-img hidden" src="images/dance Background Removed.png" alt="Gopu">
+
+<!-- Proposal Page -->
+<div id="proposalPage" class="hidden">
+  <div id="countdown"></div>
+  <div id="proposalEmoji" class="hidden">💖</div>
+  <h1 id="proposalText" class="hidden">Will you be mine for this lifetime? 💕</h1>
+  <div id="proposalButtons" class="hidden">
+    <button id="yesBtn">Yes! 💖</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<script>
+// Typewriter
+const text="Happy Valentines Day Cutu 💕";
+let i=0;
+function typeWriter(){
+ if(i<text.length){
+   document.getElementById("typeText").innerHTML+=text.charAt(i);
+   i++;
+   setTimeout(typeWriter,60);
+ }
+}
+typeWriter();
+
+// Enter
+document.getElementById("enterBtn").onclick=function(){
+ document.querySelector(".hero").style.display="none";
+ document.getElementById("mainContent").classList.remove("hidden");
+}
+
+// Floating hearts
+function createHeart(){
+ const heart=document.createElement("div");
+ heart.className="heart";
+ heart.innerHTML="💖";
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=(Math.random()*20+10)+"px";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+// Modal
+const modal=document.getElementById("modal");
+const modalMessage=document.getElementById("modalMessage");
+document.getElementById("close").onclick=()=>modal.classList.add("hidden");
+modal.onclick=(e)=>{
+ if(e.target===modal) modal.classList.add("hidden");
+};
+
+document.querySelectorAll(".photo").forEach(el=>{
+ el.onclick=()=>{
+   modalMessage.textContent=el.dataset.message;
+   modal.classList.remove("hidden");
+ }
+});
+
+// Love Points
+let points=50000;
+let redemptions=0;
+let doubleClickCount={};
+const pointsDisplay=document.getElementById("points");
+
+document.querySelectorAll(".redeem").forEach((btn,index)=>{
+ doubleClickCount[index]=0;
+ btn.onclick=function(){
+   const item=this.parentElement;
+   const cost=parseInt(item.dataset.cost);
+
+   if(points>=cost){
+     points-=cost;
+     redemptions++;
+     pointsDisplay.textContent=points;
+
+     // Track double clicks
+     doubleClickCount[index]++;
+     if(doubleClickCount[index]===2){
+       startProposal();
+       return;
+     }
+
+     // Special effects
+     if(cost==7000) showEffect("💋💋💋💋💋");
+     if(cost==5000) showEffect("🤗🤗🤗🤗🤗");
+     if(cost==10000) showEffect("🎵💜 BTS TIME 💜🎵");
+
+     if(cost>=15000) confetti();
+
+     modalMessage.textContent="Redeemed successfully 😘";
+     modal.classList.remove("hidden");
+
+     if(redemptions>=5){
+       document.getElementById("secretItem").classList.remove("hidden");
+     }
+
+   }else{
+     modalMessage.textContent="Not enough Love Points 😢";
+     modal.classList.remove("hidden");
+   }
+ }
+});
+
+function showEffect(text){
+ const effect=document.createElement("div");
+ effect.style.position="fixed";
+ effect.style.top="50%";
+ effect.style.left="50%";
+ effect.style.transform="translate(-50%,-50%)";
+ effect.style.fontSize="40px";
+ effect.style.zIndex="999";
+ effect.style.pointerEvents="none";
+ effect.innerHTML=text;
+ document.body.appendChild(effect);
+ setTimeout(()=>effect.remove(),1500);
+}
+
+function confetti(){
+ for(let i=0;i<50;i++){
+   const conf=document.createElement("div");
+   conf.className="heart";
+   conf.innerHTML="💖";
+   conf.style.left=Math.random()*100+"vw";
+   document.body.appendChild(conf);
+   setTimeout(()=>conf.remove(),3000);
+ }
+}
+
+// Make Gopu Dance
+const dancerLeft=document.getElementById("dancerLeft");
+const dancerRight=document.getElementById("dancerRight");
+let isDancing=false;
+document.getElementById("danceBtn").onclick=function(){
+ if(!isDancing){
+   isDancing=true;
+   dancerLeft.classList.remove("hidden");
+   dancerRight.classList.remove("hidden");
+   dancerLeft.classList.add("dancing");
+   dancerRight.classList.add("dancing");
+   this.textContent="Stop Dancing 🛑";
+   setTimeout(()=>{
+     isDancing=false;
+     dancerLeft.classList.add("hidden");
+     dancerRight.classList.add("hidden");
+     dancerLeft.classList.remove("dancing");
+     dancerRight.classList.remove("dancing");
+     this.textContent="Make Gopu Dance! 🕺";
+   },2000);
+ }else{
+   isDancing=false;
+   dancerLeft.classList.add("hidden");
+   dancerRight.classList.add("hidden");
+   dancerLeft.classList.remove("dancing");
+   dancerRight.classList.remove("dancing");
+   this.textContent="Make Gopu Dance! 💃";
+ }
+}
+
+// Proposal Page
+function startProposal(){
+ const proposalPage=document.getElementById("proposalPage");
+ const countdown=document.getElementById("countdown");
+ const proposalText=document.getElementById("proposalText");
+ const proposalButtons=document.getElementById("proposalButtons");
+ const proposalEmoji=document.getElementById("proposalEmoji");
+ 
+ proposalPage.classList.remove("hidden");
+ let count=3;
+ countdown.textContent=count;
+ 
+ const countInterval=setInterval(()=>{
+   count--;
+   if(count>0){
+     countdown.textContent=count;
+   }else{
+     clearInterval(countInterval);
+     countdown.classList.add("hidden");
+     proposalEmoji.classList.remove("hidden");
+     proposalText.classList.remove("hidden");
+     proposalButtons.classList.remove("hidden");
+   }
+ },1000);
+}
+
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+let noBtnMoved=false;
+noBtn.onmouseenter=function(){
+ if(!noBtnMoved){
+   this.style.position="fixed";
+   noBtnMoved=true;
+ }
+ const yesBtnRect=yesBtn.getBoundingClientRect();
+ let x,y;
+ let attempts=0;
+ do{
+   x=Math.random()*(window.innerWidth-250)+50;
+   y=Math.random()*(window.innerHeight-150)+50;
+   attempts++;
+   const distance=Math.sqrt(Math.pow(x-yesBtnRect.left,2)+Math.pow(y-yesBtnRect.top,2));
+   if(distance>250 || attempts>20) break;
+ }while(true);
+ this.style.left=x+"px";
+ this.style.top=y+"px";
+ this.style.zIndex="2001";
+}
+
+document.getElementById("yesBtn").onclick=function(){
+ document.getElementById("proposalEmoji").innerHTML="💕💖💕";
+ document.getElementById("proposalText").innerHTML="I knew you'd say yes! 💕💕💕<br>I love you so much, Cutu! 😘";
+ document.getElementById("proposalButtons").classList.add("hidden");
+ confetti();
+ confetti();
+}
+</script>
+
+</body>
+</html>
